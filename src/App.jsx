@@ -1,4 +1,5 @@
-import  { useEffect, useState } from "react";
+// eslint-disable-next-line no-unused-vars
+import React, { useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowUpRight,
@@ -581,6 +582,149 @@ function StrategicStrip({ theme, language }) {
   );
 }
 
+function TrustFooter({ theme, language }) {
+  const hours = [
+    ["Lunes", "8:30 a.m. – 9:00 p.m."],
+    ["Martes", "8:30 a.m. – 9:00 p.m."],
+    ["Miércoles", "8:30 a.m. – 9:00 p.m."],
+    ["Jueves", "8:30 a.m. – 9:00 p.m."],
+    ["Viernes", "8:30 a.m. – 9:00 p.m."],
+    ["Sábado", "10:00 a.m. – 9:00 p.m."],
+    ["Domingo", "10:00 a.m. – 8:00 p.m."],
+  ];
+
+  const hoursEn = [
+    ["Monday", "8:30 a.m. – 9:00 p.m."],
+    ["Tuesday", "8:30 a.m. – 9:00 p.m."],
+    ["Wednesday", "8:30 a.m. – 9:00 p.m."],
+    ["Thursday", "8:30 a.m. – 9:00 p.m."],
+    ["Friday", "8:30 a.m. – 9:00 p.m."],
+    ["Saturday", "10:00 a.m. – 9:00 p.m."],
+    ["Sunday", "10:00 a.m. – 8:00 p.m."],
+  ];
+
+  const copy = {
+    es: {
+      eyebrow: "Confianza y contacto",
+      title: "Un equipo real, con atención directa y ubicación verificable.",
+      text: "Agenda una llamada, escríbenos por WhatsApp o revisa nuestro perfil de Google. Queremos que sepas con quién estás trabajando desde el primer contacto.",
+      schedule: "Horarios de atención",
+      location: "Ubicación",
+      address: "Av. la Antigua Cementera 23, Zona Cementos Atoyac, 72023 Heroica Puebla de Zaragoza, Pue.",
+      maps: "Abrir en Google Maps",
+      reviews: "Ver reseñas en Google",
+      whatsapp: "Escribir por WhatsApp",
+      badgeOne: "Atención directa",
+      badgeTwo: "Puebla, México",
+      badgeThree: "Perfil en Google",
+      currentHours: hours,
+    },
+    en: {
+      eyebrow: "Trust and contact",
+      title: "A real team, with direct support and a verifiable location.",
+      text: "Schedule a call, message us on WhatsApp, or check our Google profile. We want you to know who you are working with from the first contact.",
+      schedule: "Business hours",
+      location: "Location",
+      address: "Av. la Antigua Cementera 23, Zona Cementos Atoyac, 72023 Heroica Puebla de Zaragoza, Puebla, Mexico.",
+      maps: "Open in Google Maps",
+      reviews: "View Google reviews",
+      whatsapp: "Message on WhatsApp",
+      badgeOne: "Direct support",
+      badgeTwo: "Puebla, Mexico",
+      badgeThree: "Google profile",
+      currentHours: hoursEn,
+    },
+  }[language];
+
+  return (
+    <section className="px-3 pb-6 pt-8 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-black/10 bg-white/65 p-5 backdrop-blur-xl sm:rounded-[2.5rem] sm:p-8 lg:p-10">
+        <div className="mb-10 grid gap-8 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
+          <div>
+            <p className="mb-4 text-xs font-black uppercase tracking-[0.3em] text-black/40">{copy.eyebrow}</p>
+            <h2 className="max-w-3xl text-4xl font-black leading-[0.96] tracking-[-0.065em] sm:text-5xl">
+              {copy.title}
+            </h2>
+          </div>
+          <div>
+            <p className={`text-lg leading-8 ${theme.muted}`}>{copy.text}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {[copy.badgeOne, copy.badgeTwo, copy.badgeThree].map((badge) => (
+                <span key={badge} className={`rounded-full ${theme.accentClass} px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-black/65`}>
+                  {badge}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-[.85fr_1.15fr]">
+          <div className="rounded-[1.7rem] border border-black/10 bg-white p-5 shadow-sm sm:p-6">
+            <div className="mb-6 flex items-center justify-between gap-4">
+              <h3 className="text-2xl font-black tracking-[-0.04em]">{copy.schedule}</h3>
+              <div className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${theme.accentClass}`}>
+                <Check className="h-5 w-5" />
+              </div>
+            </div>
+            <div className="space-y-3">
+              {copy.currentHours.map(([day, time]) => (
+                <div key={day} className="flex items-center justify-between gap-4 border-b border-black/10 pb-3 last:border-b-0 last:pb-0">
+                  <span className="font-black text-black/70">{day}</span>
+                  <span className="text-right text-sm font-bold text-black/50 sm:text-base">{time}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-[.95fr_1.05fr]">
+            <div className="rounded-[1.7rem] border border-black/10 bg-white p-5 shadow-sm sm:p-6">
+              <h3 className="text-2xl font-black tracking-[-0.04em]">{copy.location}</h3>
+              <p className="mt-4 leading-7 text-black/55">{copy.address}</p>
+              <div className="mt-6 flex flex-col gap-3">
+                <a
+                  href="https://maps.app.goo.gl/xpPnw1Z5hx8ijqn87"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-black text-white transition hover:-translate-y-1"
+                  style={{ backgroundColor: theme.ink }}
+                >
+                  {copy.maps} <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://g.page/r/CXgAZpxZZ77YEAI/review"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-black/10 bg-white px-5 py-3 text-sm font-black transition hover:-translate-y-1"
+                >
+                  {copy.reviews} <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-black/10 bg-white px-5 py-3 text-sm font-black transition hover:-translate-y-1"
+                >
+                  {copy.whatsapp} <MessageCircle className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+
+            <div className="min-h-[300px] overflow-hidden rounded-[1.7rem] border border-black/10 bg-white shadow-sm">
+              <iframe
+                title="Boltity location map"
+                src="https://www.google.com/maps?q=Av.%20la%20Antigua%20Cementera%2023%2C%20Zona%20Cementos%20Atoyac%2C%2072023%20Heroica%20Puebla%20de%20Zaragoza%2C%20Pue.&output=embed"
+                className="h-full min-h-[300px] w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function BoltityHomepage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [language, setLanguage] = useState("es");
@@ -814,6 +958,8 @@ export default function BoltityHomepage() {
             </div>
           </div>
         </div>
+
+        <TrustFooter theme={theme} language={language} />
 
         <footer className="mx-auto mt-8 flex max-w-7xl flex-col justify-between gap-5 rounded-[1.6rem] border border-black/10 bg-white/50 p-5 backdrop-blur-xl md:flex-row md:items-center">
           <Logo theme={theme} text={text} />
